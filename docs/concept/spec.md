@@ -24,7 +24,8 @@ origin record but the project has moved past it. Current state:
   carries the substance; the model only composes a question in the learner's words — which is
   why a cheap model is the right one). *Corrected 12 August 2026: this said `claude-haiku-4-5`,
   true when written in May and false since the vendor-neutral cost-and-fit rule replaced the
-  Claude-only convention on 22 June 2026.*
+  Claude-only convention on 22 June 2026.* *From 6 December 2026 (v1.24.3) zetizeti.com sets
+  `ZETIZETI_MODEL` to `anthropic/claude-haiku-5.5`; the default in code is unchanged.*
 - **Engine contract:** the SSE contract as implemented (`server.mjs` + `public/index.html`) — goal/edge flow, code-tracked honing,
   the never-answer guard (`validateOutput`), and the SSE behind-the-curtain protocol.
 - **Login flow (built 23 May 2026):** Google OAuth (`lib/auth.mjs`) + dev-only guest fallback;

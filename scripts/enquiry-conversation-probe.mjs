@@ -364,6 +364,14 @@ async function assertLiveBuild() {
   // one reply fewer than a real student had written — found when a reading that waits for the second reply
   // fired in the page and not in the replay. Round 1 still sends history [] (slice drops the edge).
   if (!savedTurns) history.push({ role: 'student', content: EDGE });
+  // 🔴 THE COUNTS THE PAGE SENDS BESIDE THE WORDS (6 Dec 2026). public/index.html counts the edge as exchange 1 and each reply
+  // as one more, sends `honed` and `lineage`, and sets `turnsSinceNudge` to 0 whenever the route says a posture fired,
+  // counting up otherwise. Until this day this probe sent `exchanges` one short, so every turn was given the shape line
+  // before the one the page would have given it (formShape, lib/nudge.mjs); it sent no `lineage`; and it sent a constant 99
+  // for `turnsSinceNudge`, which leaves the nudge's refractory off for the whole dialogue, the fault server.mjs describes
+  // above its `nudge` event. Every run of this probe before this date was of a route asked that way. Found while
+  // measuring Haiku 5.5, whose openings change length with the shape line (docs/ops/model-h2h-haiku55-v1242/).
+  let sinceNudge = 99;
   for (let round = 1; !savedTurns && round <= MAX_ROUNDS; round++) {
     const stoneTurns = history.filter((h) => h.role === 'stone').map((h) => h.content);
     const studentTurns = history.filter((h) => h.role !== 'stone').map((h) => h.content);
@@ -382,9 +390,10 @@ async function assertLiveBuild() {
     do { sent++; ev = await sse('/api/chat', {
       message: round === 1 ? EDGE : studentTurns[studentTurns.length - 1],
       history: history.slice(0, -1).map((h) => ({ role: h.role === 'stone' ? 'interlocutor' : 'student', content: h.content })),
-      goal: EDGE, kind: round === 1 ? 'open' : 'turn', exchanges: round - 1, discipline: DISCIPLINE,
-      turnsSinceNudge: 99, mode: MODE,
+      goal: EDGE, kind: round === 1 ? 'goal' : 'turn', exchanges: round, honed: 1, lineage: [EDGE], discipline: DISCIPLINE,
+      turnsSinceNudge: sinceNudge, mode: MODE,
     }); } while (ev.some((e) => e.event === 'error') && sent < 3);
+    sinceNudge = ev.some((e) => e.event === 'nudge') ? 0 : sinceNudge + 1;
     const stillWithheld = ev.some((e) => e.event === 'error');
     if (sent > 1 || stillWithheld) { WITHHELD += stillWithheld ? sent : sent - 1; console.log(`   [withheld, the reply sent again]`); }
     if (stillWithheld) throw new Error(`round ${round}: withheld three times running`);

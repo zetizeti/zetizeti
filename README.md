@@ -12,7 +12,7 @@
   <a href="https://zetizeti.com"><img src="https://img.shields.io/badge/live-zetizeti.com-0f7d72?style=flat-square" alt="live at zetizeti.com"></a>
   <a href="LICENSE"><img src="https://img.shields.io/github/license/zetizeti/zetizeti?style=flat-square&color=173a8c" alt="AGPL-3.0"></a>
   <a href="https://github.com/zetizeti/zetizeti/releases"><img src="https://img.shields.io/github/v/release/zetizeti/zetizeti?style=flat-square&color=f0b324" alt="release"></a>
-  <img src="https://img.shields.io/badge/tests-729%20passing-0f7d72?style=flat-square" alt="729 tests passing">
+  <img src="https://img.shields.io/badge/tests-740%20passing-0f7d72?style=flat-square" alt="740 tests passing">
 </p>
 
 <p align="center">
@@ -20,7 +20,7 @@
   <img src="https://img.shields.io/badge/locator-deterministic%2C%20no%20LLM-173a8c?style=flat-square" alt="deterministic locator">
   <img src="https://img.shields.io/badge/citations-live--verified-f0b324?style=flat-square" alt="citations live-verified">
   <img src="https://img.shields.io/badge/key-pool%2C%20never%20logged-0f7d72?style=flat-square" alt="shared pool key, never logged">
-  <img src="https://img.shields.io/badge/model-gemini--3.1--flash--lite-173a8c?style=flat-square" alt="gemini-3.1-flash-lite">
+  <img src="https://img.shields.io/badge/model-claude--haiku--5.5-173a8c?style=flat-square" alt="claude-haiku-5.5">
 </p>
 
 ---
@@ -169,11 +169,7 @@ These are load-bearing decisions, documented in [`CONTRIBUTING.md`](CONTRIBUTING
 
 ## Running it
 
-**Use it now:** sign in with Google at [zetizeti.com](https://zetizeti.com). Every turn runs on the
-operator's shared [OpenRouter](https://openrouter.ai) pool key under hard per-user and lifetime-budget
-caps — there is no key to bring and nothing to configure. Access is cohort-gated: an operator may set an
-email allowlist, in which case only those signed-in students draw on the pool. The default model is
-`google/gemini-3.1-flash-lite` (OpenRouter is only the gateway).
+**Use it now:** sign in with Google at [zetizeti.com](https://zetizeti.com). Every turn runs on the operator's shared [OpenRouter](https://openrouter.ai) pool key under hard per-user and lifetime-budget caps — there is no key to bring and nothing to configure. Access is cohort-gated: an operator may set an email allowlist, in which case only those signed-in students draw on the pool. From 6 December 2026 zetizeti.com runs on `anthropic/claude-haiku-5.5`, set on the server. The default in code is `google/gemini-3.1-flash-lite`, which Google withdraws on 7 May 2027. Both are reached through OpenRouter.
 
 **Local development:**
 
