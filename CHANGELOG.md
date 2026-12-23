@@ -26,6 +26,10 @@ Today's `0.9.x` works for tolerant students; reaching `1.0` means it works for t
 sharpening work — the loopiness fix, warmth, the `2.0` "unique" measurement maths — is the road *to*
 stable, not a departure from it.
 
+## v1.24.4 — 23 December 2026
+
+**Sign-in says who it is open to, and where to ask** (his word of 23 December 2026: say that sign-in is limited for now, and let anybody else ask to try it; by his choice the university is not named). The note under the sign-in buttons now reads *Sign-in is open only to students of one university for now. To try zetizeti, send a request*, with *send a request* linking to a short form on his forms site, `forms.prayasabhinav.net/f/zetizeti`, which asks for a name, the Google address the person would sign in with, and a line on what they would think through. The message a signed-in person sees when they are not on a list (`NO_ACCESS_MSG`) says the same and gives the form's address. Before this, the note said the site's owner decides who can use it, and the refusal spoke of a course cohort.
+
 ## v1.24.3 — 6 December 2026
 
 Three repairs to the enquiry route, the server endpoint the page calls for each question. They were found while measuring a successor to Gemini 3.1 Flash-Lite, which Google withdraws on 7 May 2027 (his words: *"figure it out - fix it, make it perform"*), and none of them changes what the stone, zetizeti's questioner, is asked to do. How each was measured is in `docs/concept/dialogue.md`, *The enquiry prompt and its guard*.
@@ -1699,10 +1703,10 @@ Three game-design entries signed off at Gate-4 on 9 August and carried in this r
 
 ### Configuration repaired on the deployed instance
 
-- 🔴 **`ZETIZETI_CREDIT_ENGINE_URL` pointed at `credit-engine.anant.prayasabhinav.net`**, dead since the
+- 🔴 **`ZETIZETI_CREDIT_ENGINE_URL` pointed at an old address**, dead since the
   AI Club domain move of 4 August. Any AI Club student would have resolved to the tier and then failed
   to get a key, with the failure reading as a credit problem rather than a dead hostname. Repointed to
-  `credit-engine.aiclub.anu.edu.in`, and zetizeti's existing tool token verified against it.
+  the engine's current address, and zetizeti's existing tool token verified against it.
 - **`ZETIZETI_AICLUB_ALLOWLIST` set** — 26 emails: the enrolled Monsoon 2026 cohort plus two operator
   accounts. It had been unset since the cohort was designed, so `emailIsAiClub()` returned false for
   everybody and the AI Club tier could never be reached.

@@ -179,7 +179,7 @@ const userBudgetExhausted = (userId) => USER_BUDGET_INR > 0 && poolSpendUserAllT
 // Access + cap messages. zetizeti is pool-only (BYOK removed): there is no user-supplied-key escape
 // hatch, so a refused turn ends in a clear cohort-appropriate message, never "add your own key".
 const NO_POOL_MSG    = 'This instance is not set up for use yet — please contact the person running it.';
-const NO_ACCESS_MSG  = 'This tool is open to the course cohort. If you need access, please contact the person running it.';
+const NO_ACCESS_MSG  = 'Sign-in is open only to students of one university for now. To try zetizeti, send a request at forms.prayasabhinav.net/f/zetizeti.';
 const POOL_CAP_MSG   = "Today's shared budget is used up — please come back tomorrow, or contact the person running it.";
 const POOL_BUDGET_MSG = 'The shared budget for this run has been used up — please contact the person running it.';
 const USER_TURNS_MSG = `You've used today's ${POOL_USER_TURNS} messages — please come back tomorrow.`;

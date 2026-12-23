@@ -274,6 +274,8 @@
     border:1px solid rgba(240,212,154,.4); padding:14px 20px; cursor:pointer; text-decoration:none; transition:border-color .15s,color .15s}
   .btn-login:hover{border-color:var(--gold-bright); color:var(--gold-bright)}
   .signin-note{margin-top:clamp(8px,1.3vh,14px); font-family:var(--mono); font-size:clamp(10px,1.05vh,11px); color:var(--faint); max-width:54ch; line-height:1.6}
+  .signin-note a{color:var(--goldtext); text-decoration:none; border-bottom:1px solid rgba(240,212,154,.4)}
+  .signin-note a:hover{color:var(--gold-bright); border-bottom-color:var(--gold-bright)}
   /* access-code entry (the pre-launch / funder gate) */
   .codeentry{margin-top:30px; max-width:430px}
   .codeentry label{display:block; font-family:var(--mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--faint); margin-bottom:10px}
@@ -1393,7 +1395,11 @@ let turnsSinceNudge=99;
   // carried by the reader of it. The other three readers carry it; this one did not.
   // The cohort framing goes with it: the landing page no longer describes the tool as being for
   // a course.
-  $('signinNote').textContent = 'Sign in with Google. The site\u2019s owner decides who can use it.';
+  // 23 December 2026, his word: say that sign-in is limited for now and let anybody else ask to try it.
+  // By his choice the university is not named. The request form lives on his forms site.
+  $('signinNote').textContent = 'Sign-in is open only to students of one university for now. To try zetizeti, ';
+  const ask = document.createElement('a'); ask.href = 'https://forms.prayasabhinav.net/f/zetizeti'; ask.textContent = 'send a request'; ask.rel = 'noopener';
+  $('signinNote').append(ask, '.');
   me = r.user;
   try{ localStorage.setItem('zetizeti_in', me ? '1' : '0'); }catch(e){}
   if(bl) bl.hidden=true;
